@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pokémon Games · Classic Hub</title>
+  <style>
+    /* ---------- RESET & SYSTEM FONTS ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f2e8 0%, #e8e2d4 100%);
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Noto Sans', sans-serif;
+      color: #1e2a2f;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    /* responsive container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem;
+    }
+
+    /* header / hero */
+    .hero {
+      background: #df3a2c;
+      background-image: radial-gradient(circle at 10% 30%, rgba(255,215,0,0.15) 2%, transparent 2.5%);
+      background-size: 28px 28px;
+      border-radius: 2.5rem;
+      padding: 2rem 1.5rem;
+      margin-bottom: 2rem;
+      color: white;
+      text-shadow: 0 2px 3px rgba(0,0,0,0.2);
+      box-shadow: 0 12px 18px -8px rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 8vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.3rem 0.8rem;
+    }
+
+    .hero h1 span:first-child {
+      background: #ffde5c;
+      color: #c72a1f;
+      padding: 0 0.3rem;
+      border-radius: 1rem;
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 4vw, 1.25rem);
+      margin-top: 0.8rem;
+      max-width: 85%;
+      opacity: 0.92;
+      font-weight: 450;
+    }
+
+    /* filter bar — super responsive */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-bottom: 2.5rem;
+      background: #fff9ef;
+      padding: 1rem 1.2rem;
+      border-radius: 3rem;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    }
+
+    .filter-btn {
+      background: #f0ede5;
+      border: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      color: #2c3e2f;
+      transition: all 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .filter-btn.active {
+      background: #df3a2c;
+      color: white;
+      box-shadow: 0 4px 8px rgba(223,58,44,0.3);
+    }
+
+    .filter-btn:hover {
+      background: #e0b83a;
+      color: #1e2a2f;
+      transform: translateY(-2px);
+    }
+
+    /* game grid — ultra responsive */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin: 1.8rem 0;
+    }
+
+    /* game card */
+    .game-card {
+      background: #ffffffdd;
+      backdrop-filter: blur(0px);
+      background: #fffef7;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 12px 22px -12px rgba(0,0,0,0.2);
+      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 30px -16px rgba(0,0,0,0.25);
+    }
+
+    .card-img {
+      background: #fffaec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.6rem 1rem 1rem 1rem;
+      font-size: 4rem;
+    }
+
+    .game-icon {
+      font-size: 4.2rem;
+      filter: drop-shadow(2px 6px 8px rgba(0,0,0,0.15));
+    }
+
+    .card-content {
+      padding: 1rem 1.2rem 1.5rem;
+      flex: 1;
+    }
+
+    .game-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.3rem;
+      color: #1f2c28;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .game-year {
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: #eee9df;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      color: #6b4c2c;
+    }
+
+    .game-desc {
+      font-size: 0.9rem;
+      color: #3a4a44;
+      margin: 0.6rem 0 1rem;
+      line-height: 1.4;
+    }
+
+    .game-genre {
+      display: inline-block;
+      background: #f2e4c3;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #9b5e2c;
+    }
+
+    /* empty state */
+    .empty-message {
+      text-align: center;
+      padding: 3rem;
+      background: #fff6ea;
+      border-radius: 3rem;
+      font-size: 1.3rem;
+      color: #a55d35;
+      grid-column: 1 / -1;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3rem;
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      font-size: 0.85rem;
+      color: #5a6e66;
+    }
+
+    /* responsive touch */
+    @media (max-width: 640px) {
+      .container {
+        padding: 1rem 0.9rem;
+      }
+      .hero {
+        padding: 1.5rem 1rem;
+        border-radius: 1.8rem;
+      }
+      .hero p {
+        max-width: 100%;
+      }
+      .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+      }
+      .games-grid {
+        gap: 1.2rem;
+        grid-template-columns: 1fr;
+      }
+      .card-img {
+        padding: 1rem 0.8rem 0.5rem;
+      }
+      .game-title {
+        font-size: 1.35rem;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 900px) {
+      .games-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+    }
+
+    /* active transitions */
+    button, .game-card {
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>
+      <span>Pokémon</span> 
+      <span>Games</span>
+    </h1>
+    <p>Explore the mainline adventures, from Kanto to Paldea — catch, battle, and become a champion.</p>
+  </div>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-genre="all">🎮 All Games</button>
+    <button class="filter-btn" data-genre="classic">✨ Classic Era</button>
+    <button class="filter-btn" data-genre="advanced">🌟 Advanced / DS</button>
+    <button class="filter-btn" data-genre="modern">⚡ Modern & Switch</button>
+  </div>
+
+  <div class="games-grid" id="gamesGrid">
+    <!-- dynamic javascript will inject game cards -->
+  </div>
+
+  <div class="footer">
+    <p>⚡ Gotta Catch 'Em All! | Fan tribute to Pokémon game series</p>
+  </div>
+</div>
+
+<script>
+  // ---------- POKÉMON GAMES DATABASE (mainline & iconic) ----------
+  const gamesData = [
+    { id: 1, name: "Pokémon Red & Green", year: "1996", genre: "classic", desc: "The very beginning in Kanto. Choose Bulbasaur, Charmander or Squirtle. Legendary origin.", icon: "🟥🌿" },
+    { id: 2, name: "Pokémon Blue", year: "1996", genre: "classic", desc: "Enhanced version with improved sprites and wild encounters. Nostalgic masterpiece.", icon: "💧🔷" },
+    { id: 3, name: "Pokémon Yellow", year: "1998", genre: "classic", desc: "Pikachu follows you! Inspired by anime, starter Pikachu & Team Rocket battles.", icon: "⚡🐭" },
+    { id: 4, name: "Pokémon Gold & Silver", year: "1999", genre: "classic", desc: "Johto region, 100 new Pokémon, real-time day/night cycle. 2 regions in one!", icon: "🏆✨" },
+    { id: 5, name: "Pokémon Crystal", year: "2000", genre: "classic", desc: "First female player option, animated sprites, Suicune story arc.", icon: "💎🌀" },
+    { id: 6, name: "Pokémon Ruby & Sapphire", year: "2002", genre: "advanced", desc: "Hoenn region, double battles, abilities & weather effects. Epic music!", icon: "🌊🔥" },
+    { id: 7, name: "Pokémon Emerald", year: "2004", genre: "advanced", desc: "Battle Frontier, extended story with Rayquaza. The definitive Hoenn experience.", icon: "🟢🐉" },
+    { id: 8, name: "Pokémon FireRed & LeafGreen", year: "2004", genre: "advanced", desc: "Kanto remakes with Sevii Islands, updated mechanics and postgame.", icon: "🍃🔥" },
+    { id: 9, name: "Pokémon Diamond & Pearl", year: "2006", genre: "advanced", desc: "Sinnoh region, online trading, legendary Dialga & Palkia. Deep underground.", icon: "💎⏱️" },
+    { id: 10, name: "Pokémon Platinum", year: "2008", genre: "advanced", desc: "Distortion World, faster pacing, Giratina's origin form. Fan favorite.", icon: "🌌🌀" },
+    { id: 11, name: "Pokémon HeartGold & SoulSilver", year: "2009", genre: "advanced", desc: "Remakes with Pokémon following you, Pokéwalker, and 16 badges.", icon: "🏞️✨" },
+    { id: 12, name: "Pokémon Black & White", year: "2010", genre: "modern", desc: "Unova region, 156 new Pokémon, deep story about ideals & truth.", icon: "⚫⚪" },
+    { id: 13, name: "Pokémon Black 2 & White 2", year: "2012", genre: "modern", desc: "Direct sequels, massive postgame, Pokémon World Tournament. Best DS climax.", icon: "🎯🔁" },
+    { id: 14, name: "Pokémon X & Y", year: "2013", genre: "modern", desc: "First 3D mainline, Mega Evolution, Kalos region & Fairy type.", icon: "💎🎭" },
+    { id: 15, name: "Pokémon Omega Ruby & Alpha Sapphire", year: "2014", genre: "modern", desc: "Hoenn remakes with soaring, primal reversions & Delta Episode.", icon: "🌍🔮" },
+    { id: 16, name: "Pokémon Sun & Moon", year: "2016", genre: "modern", desc: "Alola region, island trials instead of gyms, Ultra Beasts.", icon: "🌞🌙" },
+    { id: 17, name: "Pokémon Ultra Sun & Ultra Moon", year: "2017", genre: "modern", desc: "Alternate story, Team Rainbow Rocket, more Ultra Beasts & legendary wormholes.", icon: "🌌🪐" },
+    { id: 18, name: "Pokémon Let's Go, Pikachu! & Eevee!", year: "2018", genre: "modern", desc: "Kanto reimagined with Pokémon GO catching mechanics, co-op.", icon: "🤝🐣" },
+    { id: 19, name: "Pokémon Sword & Shield", year: "2019", genre: "modern", desc: "Galar region, Dynamax & Wild Area, gym stadium atmosphere.", icon: "⚔️🛡️" },
+    { id: 20, name: "Pokémon Brilliant Diamond & Shining Pearl", year: "2021", genre: "modern", desc: "Faithful Sinnoh remakes with chibi art style and modern QoL.", icon: "💎✨" },
+    { id: 21, name: "Pokémon Legends: Arceus", year: "2022", genre: "modern", desc: "Action-RPG twist, Hisui region, seamless catching & research tasks.", icon: "⛩️📜" },
+    { id: 22, name: "Pokémon Scarlet & Violet", year: "2022", genre: "modern", desc: "Fully open world, three stories, Terastal phenomenon, Paldea.", icon: "🍇🍊" }
+  ];
+
+  // Helper: map genre to icon + label
+  function getGenreLabel(genre) {
+    if (genre === 'classic') return '🎙️ Classic GB/GBC';
+    if (genre === 'advanced') return '📀 GBA / DS Era';
+    if (genre === 'modern') return '🕹️ 3DS / Switch';
+    return '✨ All';
+  }
+
+  // Render game cards based on active filter
+  let currentFilter = 'all';  // 'all', 'classic', 'advanced', 'modern'
+
+  const gamesGrid = document.getElementById('gamesGrid');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+
+  function renderGames() {
+    // filter data
+    let filteredGames = [];
+    if (currentFilter === 'all') {
+      filteredGames = [...gamesData];
+    } else {
+      filteredGames = gamesData.filter(game => game.genre === currentFilter);
+    }
+
+    if (filteredGames.length === 0) {
+      gamesGrid.innerHTML = `<div class="empty-message">🌀 No Pokémon games found? That's impossible! Try another filter 🧢</div>`;
+      return;
+    }
+
+    // build cards html
+    const cardsHtml = filteredGames.map(game => {
+      // choose genre badge style & text
+      let genreDisplay = '';
+      if (game.genre === 'classic') genreDisplay = '🎮 Classic';
+      else if (game.genre === 'advanced') genreDisplay = '🌟 Advanced';
+      else genreDisplay = '✨ Modern';
+
+      return `
+        <div class="game-card" data-id="${game.id}">
+          <div class="card-img">
+            <div class="game-icon">${game.icon}</div>
+          </div>
+          <div class="card-content">
+            <div class="game-title">
+              ${escapeHtml(game.name)}
+              <span class="game-year">${game.year}</span>
+            </div>
+            <div class="game-desc">${escapeHtml(game.desc)}</div>
+            <span class="game-genre">${genreDisplay}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    gamesGrid.innerHTML = cardsHtml;
+  }
+
+  // simple XSS prevention
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // active filter UI + rerender
+  function setActiveFilter(genre) {
+    currentFilter = genre;
+    filterButtons.forEach(btn => {
+      const btnGenre = btn.getAttribute('data-genre');
+      if (btnGenre === genre) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+    renderGames();
+  }
+
+  // event listeners for filter buttons
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const genre = btn.getAttribute('data-genre');
+      if (genre === 'all') setActiveFilter('all');
+      else if (genre === 'classic') setActiveFilter('classic');
+      else if (genre === 'advanced') setActiveFilter('advanced');
+      else if (genre === 'modern') setActiveFilter('modern');
+    });
+  });
+
+  // initial load
+  setActiveFilter('all');
+
+  // optional: tiny dynamic year flavor + responsive touch style for mobile clicks
+  // Force re-render on window resize to keep consistency (no layout issues, but ensures grid fluid)
+  window.addEventListener('resize', () => {
+    // just triggers nothing but ensures grid css reflow, but we don't need anything
+    // we can re-evaluate if any visual quirk but it's pure css, good.
+  });
+
+  // extra meta: console greeting
+  console.log('🌟 Pokémon Game Hub — ready! Responsive & system fonts.');
+</script>
+</body>
+</html>
